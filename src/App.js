@@ -3,6 +3,28 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 //import Goodbye from './components/Goodbye';
 import About from './components/About';
 import './App.css';
+import styled from "styled-components";
+
+
+// styled components
+const Container = styled.div`
+  font-family: Arial, sans-serif;
+  padding: 20px;
+`;
+
+const Nav = styled.nav`
+  margin-bottom: 20px;
+`;
+
+const NavLink = styled(Link)`
+  margin-right: 15px;
+  text-decoration: none;
+  color: darkblue;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
 
 function Home() {
   return (
@@ -16,18 +38,23 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
-    <nav>
-      <Link to="/">Main</Link>
-      <Link to="about">Above us</Link>
-    </nav>
+      <Container>
 
-    <Routes>
-      <Route path="/" element={<Home />}></Route>
-      <Route path="/about" element={<About />}></Route>    
-    </Routes>
+        <Nav>
+          <NavLink to="/">Main</NavLink>
+          <NavLink to="/about">Above us</NavLink>
+        </Nav>
+
+        <Routes>
+          <Route path="/" element={<Home />}></Route>
+          <Route path="/about" element={<About />}></Route>
+        </Routes>
+
+      </Container>
     </BrowserRouter>
   );
 }
+
 export default App;
 
 //function App() {
