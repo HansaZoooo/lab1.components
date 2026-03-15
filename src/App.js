@@ -8,7 +8,7 @@ import styled from "styled-components";
 
 // styled components
 const Container = styled.div`
-  font-family: Arial, sans-serif;
+  font-family: Arial;
   padding: 20px;
 `;
 
